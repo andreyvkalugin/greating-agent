@@ -6,6 +6,7 @@ from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
 
 from langgraph.prebuilt import ToolNode
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END
 
 @singleton
@@ -26,7 +27,7 @@ class GraphSupport:
 
         self.graph = builder.compile()
 
-    def execute(self,user_message: str):
-        state = {'messages': [{'role': 'user', 'content': user_message}]},
-        state = self.graph.invoke(state)
-        return state['messages'][-1].content
+    async def execute(self,user_message: str):
+        # state = {'messages': [{'role': 'user', 'content': user_message}]},
+        state = await self.graph.ainvoke({"messages": [HumanMessage(content=user_message)]})
+        return state['messages'][-1]

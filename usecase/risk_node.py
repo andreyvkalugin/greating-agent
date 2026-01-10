@@ -6,7 +6,7 @@ class RiskNode:
     def __init__(self):
         self.agent = AgentResponseProvider()
 
-    def execute(self,state):
-        user_prompt = state['messages']
-        response = self.agent.get_reply(user_prompt)
+    async def execute(self,state):
+        # user_prompt = state['messages']
+        response = await self.agent.get_reply(state)
         return {'messages': state['messages'] + [response]}

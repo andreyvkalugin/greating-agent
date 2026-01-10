@@ -7,13 +7,13 @@ from asgiref.sync import async_to_sync
 class ResponseProvider:
     def __init__(self):
         self.chat_model = GigaChatSupport()
-        # self.graph = GraphSupport()
+        self.graph = GraphSupport()
         self.agent = AgentResponseProvider()
     
     async def execute(self, request: Request):
         body = await request.json()
         user_message = body["text"]
-        return await self.agent.get_reply(user_message)
+        return await self.graph.execute(user_message)
 
 class AnswerGenerator:
     async def __call__(self, request: Request):

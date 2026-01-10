@@ -14,9 +14,10 @@ class AgentResponseProvider:
         retriever_helper = ChromaRetrieverToolHelper()
         self.chroma_retriever_tool = retriever_helper.chroma_retriever
 
-    async def get_reply(self, user_prompt: str):
+    async def get_reply(self, user_prompt):
         functions = [name_selector, self.chroma_retriever_tool]
         agent_executor = create_agent(self.llm.giga, functions)
         # {"messages": [{"role": "user", "content": "what is the weather in sf"}]}
-        resp = await agent_executor.ainvoke({"messages": [HumanMessage(content=user_prompt)]})
+        # resp = await agent_executor.ainvoke({"messages": [HumanMessage(content=user_prompt)]})
+        resp = await agent_executor.ainvoke(user_prompt)
         return resp['messages'][-1].content
